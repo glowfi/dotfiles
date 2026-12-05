@@ -14,7 +14,7 @@ Singleton {
     property real memTotalG: 0
     property real diskPct: 0
     property string diskUsed: "--"
-    property string diskAvail: "--"
+    property string diskTotal: "--"
     property int gpuPct: -1          // -1 = no readable GPU, row hides
     property real gpuMemUsed: -1     // GiB
     property real gpuMemTotal: -1
@@ -23,6 +23,12 @@ Singleton {
     property var _cpuPrev: null
     property var _netPrev: null
     property double _netStamp: 0
+
+    function fmtSizeM(m) {
+        const g = m / 1024;
+        if (g >= 1000) return (g / 1024).toFixed(1) + "T";
+        return (g >= 10 ? Math.round(g) : g.toFixed(1)) + "G";
+    }
 
     function fmtRate(b) {
         if (b >= 1048576) return (b / 1048576).toFixed(1) + " MB/s";
@@ -41,7 +47,8 @@ Singleton {
             "head -1 /proc/stat; echo @@; " +
             "grep -E 'MemTotal|MemAvailable' /proc/meminfo; echo @@; " +
             "cat /proc/net/dev; echo @@; " +
-            "df -Ph / | tail -1; echo @@; " +
+            "df -PlB1M 2>/dev/null | awk 'substr($1,1,5)==\"/dev/\" && !s[$1]++ " +
+            "{t+=$2; u+=$3} END {printf \"%d %d\", u, t}'; echo @@; " +
             "cat /sys/class/drm/card*/device/gpu_busy_percent 2>/dev/null | head -1 " +
             "|| nvidia-smi --query-gpu=utilization.gpu --format=csv,noheader,nounits 2>/dev/null " +
             "|| echo -1; echo @@; " +
@@ -94,12 +101,16 @@ Singleton {
                 sysMon._netPrev = { rx: rx, tx: tx };
                 sysMon._netStamp = now;
 
-                // --- disk / (df -Ph: fs size used avail use% mount) ---
+                // --- disk: "usedMiB totalMiB" summed over local devices ---
                 const df = sec[3].trim().split(/\s+/);
-                if (df.length >= 5) {
-                    diskUsed = df[2];
-                    diskAvail = df[3];
-                    diskPct = parseInt(df[4]) || 0;
+                if (df.length >= 2) {
+                    const du = parseInt(df[0]) || 0;
+                    const dt = parseInt(df[1]) || 0;
+                    if (dt > 0) {
+                        diskUsed = sysMon.fmtSizeM(du);
+                        diskTotal = sysMon.fmtSizeM(dt);
+                        diskPct = 100 * du / dt;
+                    }
                 }
 
                 // --- gpu ---

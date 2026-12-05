@@ -23,7 +23,7 @@ Rectangle {
                    + (SysMon.cpuMhz > 0 ? " " + (SysMon.cpuMhz / 1000).toFixed(1) + "GHz" : "")
         }
         ChipStat { tooltip: "memory used / total"; icon: "󰍛"; value: SysMon.memUsedG.toFixed(1) + "/" + SysMon.memTotalG.toFixed(0) + "G" }
-        ChipStat { tooltip: "disk used / free"; icon: "󰋊"; value: SysMon.diskUsed + "/" + SysMon.diskAvail }
+        ChipStat { tooltip: "disk used / total (all local disks)"; icon: "󰋊"; value: SysMon.diskUsed + "/" + SysMon.diskTotal }
         ChipStat { tooltip: "net download"; icon: "󰇚"; value: SysMon.fmtRateShort(SysMon.netRx) }
         ChipStat { tooltip: "net upload"; icon: "󰕒"; value: SysMon.fmtRateShort(SysMon.netTx) }
     }
