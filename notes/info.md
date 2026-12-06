@@ -885,3 +885,13 @@ sudo -u "$USER" qdbus6 org.kde.KWin /KWin reconfigure
 + protections->macs
 + extensions->settings
 ```
+
+# Bluetooth
+
+```sh
+systemctl --user stop wireplumber
+rm -f ~/.local/state/wireplumber/default-profile ~/.local/state/wireplumber/policy-bluetooth
+systemctl --user start wireplumber
+sudo systemctl enable bluetooth
+sudo systemctl restart bluetooth
+```
