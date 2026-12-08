@@ -91,8 +91,8 @@ alias diff='kitty +kitten diff'
 # NNN
 alias n='nnn -d -e -U'
 
-# Reload dxhd
-alias dxrel='dxhd -r'
+# Reload ghkd
+alias gxrel='ghkd -r'
 
 # Git
 alias gt='gitui'
@@ -309,8 +309,11 @@ function blank -d "screen off, stay awake + networked, wake on input"
         resume 'wlopm --on "*"; pkill -f "[s]wayidle -w timeout 1"'
 end
 
-# Reload firewall
-alias fwreload 'sudo nft -c -f /etc/nftables.conf && and sudo nft -f /etc/nftables.conf && systemctl status nftables && echo "firewall reloaded"'
+# Stop firewall
+alias fwdown 'sudo nft flush ruleset'
+
+# Start firewall
+alias fwup 'sudo nft -c -f /etc/nftables.conf && sudo nft -f /etc/nftables.conf && sudo nft list tables && echo "firewall reloaded"'
 
 # ===================================================================
 #                           Custom Functions
@@ -745,7 +748,7 @@ end
 function chooseTheme
     set chosen (printf "simple\nclassic\nminimal" | fzf)
     if test -n "$chosen"; and test "$runningOS" = Linux
-        sed -i "932s/.*/$chosen/" ~/.config/fish/config.fish
+        sed -i "935s/.*/$chosen/" ~/.config/fish/config.fish
         source ~/.config/fish/config.fish
     end
 end
