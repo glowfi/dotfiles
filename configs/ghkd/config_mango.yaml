@@ -51,7 +51,7 @@ keybindings:
       keys: super+c
       interpreter: bash
       script: |
-          favwall=$(printf "143.jpg\n40.png\n103.png" | shuf -n 1)
+          favwall=$(printf "wallhaven-7jlgrv.jpg\nwallhaven-p8mlje.jpg\nwallhaven-lyd92r.jpg" | shuf -n 1)
           awww img "$HOME/wall/$favwall" --transition-type random --transition-fps 60 --transition-step 90
 
     - name: Cycle Power Profile
