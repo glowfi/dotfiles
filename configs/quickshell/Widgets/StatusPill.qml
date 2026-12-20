@@ -9,6 +9,7 @@ Rectangle {
     property string icon
     property string value
     property color iconColor: Theme.fg0
+    property color valueColor: Theme.fg
     property int maxValueWidth: 400
     property int iconPx: Theme.iconSize - 2
     property string tooltip: ""
@@ -31,7 +32,7 @@ Rectangle {
         }
         Text {
             text: parent.parent.value
-            color: Theme.fg
+            color: parent.parent.valueColor
             elide: Text.ElideRight
             Layout.maximumWidth: parent.parent.maxValueWidth
             font { family: Theme.fontFamily; bold: true; pixelSize: Theme.fontSize }

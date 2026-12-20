@@ -19,6 +19,7 @@ StatusPill {
         return busy + (vram !== "" ? " · " + vram : "")
              + (Gpu.gpus.length > 1 ? " · " + Gpu.vendorName(g.vendor) : "");
     }
+    valueColor: Gpu.sel && Gpu.sel.busy >= 0 ? Theme.loadColor(Gpu.sel.busy) : Theme.fg
     tooltip: "gpu — click for details" + (Gpu.gpus.length > 1 ? " & switching" : "")
     onClicked: bar.togglePopupAt(popup, gpuPill)
 }

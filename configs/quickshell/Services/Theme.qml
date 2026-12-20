@@ -24,6 +24,13 @@ Singleton {
     readonly property color aqua:   "#8ec07c"
     readonly property color orange: "#fe8019"
 
+    // usage -> color: <60 fine, 60-85 busy, >85 hot (StatStrip, GPU pill)
+    function loadColor(pct) {
+        if (pct > 85) return red;
+        if (pct > 60) return yellow;
+        return green;
+    }
+
     readonly property string fontFamily: "Fantasque Sans Mono"
     property int fontSize: 14
     readonly property int iconSize: fontSize + 9

@@ -26,7 +26,7 @@ everything renders in-shell; CLIs run silently as backends.
 
 ## deps
 
-	quickshell mango ttf-nerd-fonts-symbols papirus-icon-theme
+	quickshell mango ttf-nerd-fonts-symbols noto-fonts-emoji papirus-icon-theme
 	networkmanager cliphist wl-clipboard wlsunset brightnessctl
 	power-profiles-daemon wlr-randr pciutils awww kitty
 

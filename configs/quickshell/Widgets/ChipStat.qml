@@ -9,6 +9,7 @@ Item {
     property string icon
     property string value
     property string tooltip: ""
+    property color valueColor: Theme.fg
     readonly property var winRef: Window.window
 
     implicitWidth: chipRow.implicitWidth
@@ -25,7 +26,7 @@ Item {
         }
         Text {
             text: chipStat.value
-            color: Theme.fg
+            color: chipStat.valueColor
             font { family: Theme.fontFamily; bold: true; pixelSize: Theme.fontSize }
         }
     }
