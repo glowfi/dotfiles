@@ -8,9 +8,9 @@ StatusPill {
     required property var popup
 
     visible: Gpu.gpus.length > 0
-    icon: "󰢮"
+    icon: "gpu"
     iconColor: Theme.fg0
-    iconPx: Theme.iconSize + 3
+    iconPx: Theme.iconSize - 6
     value: {
         const g = Gpu.sel;
         if (!g) return "";

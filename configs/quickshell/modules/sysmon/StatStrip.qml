@@ -41,13 +41,13 @@ Rectangle {
         }
         ChipStat {
             tooltip: "net download"
-            icon: "⬇️"
+            icon: "Rx"
             value: SysMon.fmtRateShort(SysMon.netRx)
             valueColor: SysMon.netRx > chipRow.netSat ? Theme.red : Theme.fg
         }
         ChipStat {
             tooltip: "net upload"
-            icon: "⬆️"
+            icon: "Tx"
             value: SysMon.fmtRateShort(SysMon.netTx)
             valueColor: SysMon.netTx > chipRow.netSat ? Theme.red : Theme.fg
         }
