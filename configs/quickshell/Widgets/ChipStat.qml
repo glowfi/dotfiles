@@ -9,6 +9,7 @@ Item {
     property string icon
     property string value
     property string tooltip: ""
+    property int iconPx: Theme.fontSize   // emoji default; text icons override
     property color valueColor: Theme.fg
     readonly property var winRef: Window.window
 
@@ -22,7 +23,7 @@ Item {
         Text {
             text: chipStat.icon
             color: Theme.fg0
-            font { family: Theme.fontFamily; bold: true; pixelSize: Theme.iconSize - 2 }
+            font { family: Theme.fontFamily; bold: true; pixelSize: chipStat.iconPx }
         }
         Text {
             text: chipStat.value

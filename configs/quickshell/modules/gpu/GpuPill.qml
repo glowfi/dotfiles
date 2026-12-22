@@ -10,7 +10,7 @@ StatusPill {
     visible: Gpu.gpus.length > 0
     icon: "gpu"
     iconColor: Theme.fg0
-    iconPx: Theme.iconSize - 6
+    iconPx: Theme.fontSize - 1   // text label: just under value size, matches Rx/Tx
     value: {
         const g = Gpu.sel;
         if (!g) return "";
